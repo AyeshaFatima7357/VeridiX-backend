@@ -1,0 +1,14 @@
+# Environment variables — NEVER commit these
+.env
+
+# Python
+__pycache__/
+*.pyc
+.DS_Store
+
+# Virtual environments
+venv/
+.venv/
+
+# Temp downloads
+/tmp/

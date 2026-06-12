@@ -1,0 +1,28 @@
+# VeridiX Backend — Render Deployment Configuration
+#
+# RENDER DEPLOYMENT CHECKLIST:
+# ------------------------------------------------------------
+# - Never add SIGHTENGINE or HIVE keys to .env.example with real values
+# - Add all three keys in Render dashboard → Environment Variables
+# - Instance type must be Free
+# - Region: Oregon (US West)
+# - After first deploy, open /health — must return {"status": "online"}
+# - 512MB RAM hard limit — no local AI models, ever
+# ------------------------------------------------------------
+
+services:
+  - type: web
+    name: veridix-backend
+    env: python
+    region: oregon
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port 10000
+    plan: free
+    envVars:
+      - key: SIGHTENGINE_API_USER
+        sync: false   # set manually in Render dashboard — never in source code
+      - key: SIGHTENGINE_API_SECRET
+        sync: false   # set manually in Render dashboard — never in source code
+      - key: HIVE_API_KEY
+        sync: false   # set manually in Render dashboard — never in source code

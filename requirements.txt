@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+httpx
+python-multipart
+python-dotenv
+Pillow
+yt-dlp
